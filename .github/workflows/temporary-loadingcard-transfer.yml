@@ -1,1 +1,48 @@
 
+
+name: Temporary Loading Card Transfer
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/temporary-loadingcard-transfer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify JPEG
+        run: |
+          FILE="5788dd1c-618a-49a0-bfb6-68190b043304.jpeg"
+          test -s "$FILE"
+          test "$(wc -c < "$FILE")" -eq 21608
+          sha256sum "$FILE"
+
+      - name: Upload JPEG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: loadingcard-source-image
+          path: 5788dd1c-618a-49a0-bfb6-68190b043304.jpeg
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Remove temporary workflow
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PATH_FILE=".github/workflows/temporary-loadingcard-transfer.yml"
+          SHA=$(gh api "repos/${GITHUB_REPOSITORY}/contents/${PATH_FILE}?ref=${GITHUB_REF_NAME}" --jq .sha)
+          gh api --method DELETE "repos/${GITHUB_REPOSITORY}/contents/${PATH_FILE}" \
+            -f message="Remove temporary transfer workflow" \
+            -f sha="$SHA" \
+            -f branch="$GITHUB_REF_NAME"
+            
