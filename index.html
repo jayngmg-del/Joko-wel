@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SHIROU × TODOROKI — 3D Model Preview</title>
+<meta name="description" content="Model karakter SHIROU (Free Fire) yang modelnya diganti dengan Todoroki Shoto — preview 3D interaktif, format data engine studio.">
+<link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0d1016;color:#e8eefc;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .hud{position:fixed;left:14px;top:12px;pointer-events:none}
+  .hud h1{margin:0;font-size:15px;letter-spacing:.5px;font-weight:700}
+  .hud p{margin:3px 0 0;font-size:11px;color:#8c9ab5}
+  .bar{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px 14px;justify-content:center;background:linear-gradient(transparent,rgba(8,10,16,.9) 45%)}
+  button{appearance:none;border:1px solid #2c3a55;background:#161d2b;color:#d8e3ff;font-size:12px;padding:8px 12px;border-radius:9px}
+  button:active{background:#22304a}
+  .tag{position:fixed;right:12px;top:12px;font-size:10px;color:#7d8aa3;text-align:right;line-height:1.55;pointer-events:none}
+  .dl{position:fixed;left:14px;bottom:64px;display:flex;gap:8px;flex-wrap:wrap}
+  .dl a{font-size:11px;color:#9fb4d8;text-decoration:none;border:1px dashed #33415c;padding:5px 9px;border-radius:8px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <h1>SHIROU × TODOROKI</h1>
+  <p>geser = putar · cubit / scroll = zoom</p>
+</div>
+<div class="tag">mesh: todoroki_shoto_hero_traje_beta.glb<br>rig + skin: Free Fire — SHIROU (male)</div>
+<div class="dl">
+  <a href="./shirou_todoroki_base.json" download>base.json</a>
+  <a href="./shirou_todoroki_skin.json" download>skin.json</a>
+</div>
+<div class="bar">
+  <button id="btnFront">Depan</button>
+  <button id="btnSide">Samping</button>
+  <button id="btnBack">Belakang</button>
+  <button id="btnFace">Wajah</button>
+  <button id="btnReset">Reset</button>
+  <button id="btnChar">Model: TODOROKI</button>
+  <button id="btnIdle">Idle: OFF</button>
+  <button id="btnAtk">Punch: OFF</button>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
